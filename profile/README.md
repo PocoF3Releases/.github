@@ -8,38 +8,37 @@
 
 [Telegram updates and support](https://t.me/PocoF3_Updates) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md)
 
-## Device stack
+## Build with stock Evolution X recovery
 
-Sync the complete device, vendor, kernel and camera stack. Both camera repositories are required; see the [integration guide](https://github.com/PocoF3Releases/device_xiaomi_camera#readme).
+Sync the [Evolution X Android 17 manifest](https://github.com/Evolution-X/manifest/tree/cnb), then select the sources below by hand. Clone into absent paths. For an existing Repo-managed path, fetch the listed branch into its existing checkout and select it after syncing. Apply the three `cleanup/rom-forks-20261129` branches together. They replace the custom screen recorder and supply the Qualcomm USB controller through the device tree.
 
-| Component | Repositories | Branch |
+| Checkout path | Source | Branch |
 | --- | --- | --- |
-| Device | [alioth](https://github.com/PocoF3Releases/device_xiaomi_alioth) · [sm8250-common](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common) | `aosp-17` |
-| Proprietary files | [alioth](https://github.com/PocoF3Releases/vendor_xiaomi_alioth) · [sm8250-common](https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common) | `aosp-17` |
-| Kernel | [Redline SM8250](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) | `aosp-17` |
-| Camera | [integration](https://github.com/PocoF3Releases/device_xiaomi_camera) · [prebuilts (GitLab)](https://gitlab.com/johnmart19/vendor_xiaomi_camera) | `aosp-17` |
+| `device/xiaomi/alioth` | [device_xiaomi_alioth](https://github.com/PocoF3Releases/device_xiaomi_alioth) | `aosp-17` |
+| `device/xiaomi/sm8250-common` | [device_xiaomi_sm8250-common](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common) | `cleanup/rom-forks-20261129` |
+| `vendor/xiaomi/alioth` | [vendor_xiaomi_alioth](https://github.com/PocoF3Releases/vendor_xiaomi_alioth) | `aosp-17` |
+| `vendor/xiaomi/sm8250-common` | [vendor_xiaomi_sm8250-common](https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common) | `aosp-17` |
+| `kernel/xiaomi/sm8250` | [kernel_xiaomi_sm8250](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) | `aosp-17` |
+| `device/xiaomi/camera` | [device_xiaomi_camera](https://github.com/PocoF3Releases/device_xiaomi_camera) | `aosp-17` |
+| `vendor/xiaomi/camera` | [vendor_xiaomi_camera](https://gitlab.com/johnmart19/vendor_xiaomi_camera) | `aosp-17` |
+| `hardware/xiaomi` | [hardware_xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) | `cnb` |
+| `frameworks/base` | [frameworks_base](https://github.com/PocoF3Releases/frameworks_base) | `cleanup/rom-forks-20261129` |
+| `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) | `cnb` |
+| `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) | `cnb` |
+| `hardware/qcom-caf/sm8250/audio` | [hardware_qcom-caf_sm8250_audio](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio) | `cnb` |
+| `hardware/qcom-caf/sm8250/display` | [hardware_qcom-caf_sm8250_display](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display) | `cnb` |
+| `hardware/qcom-caf/sm8250/media` | [hardware_qcom-caf_sm8250_media](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media) | `cnb` |
+| `external/tinycompress` | [external_tinycompress](https://github.com/PocoF3Releases/external_tinycompress) | `lineage-24.0` |
+| `vendor/qcom/opensource/usb` | [vendor_qcom_opensource_usb](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb) | `cleanup/rom-forks-20261129` |
 
-## ROM integrations
+Keep `bootable/recovery` from [Evolution X](https://github.com/Evolution-X/bootable_recovery/tree/cnb) and `hardware/nxp/nfc` from [LineageOS](https://github.com/LineageOS/android_hardware_nxp_nfc/tree/lineage-24.0). Use a stock-recovery source tree when starting from an earlier enhanced-recovery checkout. The stock build uses the upstream manifest plus the manual source selections above.
 
-| Component | Repositories | Branch |
-| --- | --- | --- |
-| Xiaomi HALs and Dolby | [hardware_xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) | `cnb` |
-| Frameworks | [base](https://github.com/PocoF3Releases/frameworks_base) · [av](https://github.com/PocoF3Releases/frameworks_av) | `cnb` |
-| Qualcomm SM8250 | [audio](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio) · [display](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display) · [media](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media) | `cnb` |
-| NFC HAL | [NXP NFC](https://github.com/PocoF3Releases/android_hardware_nxp_nfc) | `lineage-24.0` |
-| Compressed audio | [tinycompress](https://github.com/PocoF3Releases/external_tinycompress) | `lineage-24.0` |
-| USB | [Qualcomm USB](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb) | `aosp-17` |
+For release signing, select the private `aosp-17` signing repository at `vendor/evolution-priv/keys` using your authorized access.
 
-XiaomiParts lives in the shared device tree: compact Compose controls, MiSound presets/scenes and Quick Settings. Dolby follows the same styling. The NXP HAL teardown and framework NFC shell fixes are independent; keep both while upstream lacks equivalents. Evolution X upstream supplies `system/core`, `libmeminfo`, HBM and AC-4 support.
+```sh
+source build/envsetup.sh
+lunch lineage_alioth-cp2a-user
+m evolution
+```
 
-## Native ROM recovery
-
-Recovery sources, decryption dependencies and build integration are maintained separately in [PocoF3Releases-Recovery](https://github.com/PocoF3Releases-Recovery). Use its [local manifest](https://github.com/PocoF3Releases-Recovery/local_manifests/tree/cnb) when building the enhanced native recovery with the ROM.
-
-## Build and verification
-
-Use the **`user`** build variant and the manifest's branch selection. After syncing, check that required patches remain and omit equivalent changes already integrated upstream.
-
-[Exact source revisions](https://github.com/PocoF3Releases/Agents.md/blob/main/state/repositories.yaml) · [Validation scope](https://github.com/PocoF3Releases/Agents.md/blob/main/state/validation.md)
-
-This inventory is not a pinned release manifest. For stock-behavior research, use [references_code](https://github.com/PocoF3Releases/references_code/tree/android13-miui14-cn_beta). Report issues with the build date, reproduction steps and relevant logs through Telegram.
+[Project notes and validation](https://github.com/PocoF3Releases/Agents.md) · [Stock Xiaomi research references](https://github.com/PocoF3Releases/references_code)
