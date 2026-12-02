@@ -42,3 +42,7 @@ m evolution
 ```
 
 [Project notes and validation](https://github.com/PocoF3Releases/Agents.md) · [Stock Xiaomi research references](https://github.com/PocoF3Releases/references_code)
+
+## Optional enhanced recovery
+
+The optional Alioth recovery adds touch navigation, decrypted internal-storage installation, and bundled Magisk and APatch installers. It uses the manual source selection above plus its own recovery patches. [Repository and integration steps](https://github.com/PocoF3Releases/android_bootable_recovery/tree/cnb/integration)
