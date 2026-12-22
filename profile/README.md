@@ -10,7 +10,7 @@
 
 ## Build with stock Evolution X recovery
 
-Sync the [Evolution X Android 17 manifest](https://github.com/Evolution-X/manifest/tree/cnb), then select the sources below by hand. Clone into absent paths. For an existing Repo-managed path, fetch the listed branch into its existing checkout and select it after syncing. The normal branches include the stock EvoX screen recorder and the paired Qualcomm USB changes in the common device tree and USB HAL.
+Sync the [Evolution X Android 17 manifest](https://github.com/Evolution-X/manifest/tree/cnb), then select the sources below by hand. Clone into absent paths. For an existing Repo-managed path, fetch the listed branch into its existing checkout and select it after syncing. The normal branches include the maximum FPS and blur options for the screen recorder and the paired Qualcomm USB changes in the common device tree and USB HAL.
 
 | Checkout path | Source | Branch |
 | --- | --- | --- |
@@ -24,12 +24,17 @@ Sync the [Evolution X Android 17 manifest](https://github.com/Evolution-X/manife
 | `hardware/xiaomi` | [hardware_xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) | `cnb` |
 | `frameworks/base` | [frameworks_base](https://github.com/PocoF3Releases/frameworks_base) | `cnb` |
 | `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) | `cnb` |
+| `frameworks/native` | [frameworks_native](https://github.com/PocoF3Releases/frameworks_native) | `cnb` |
+| `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) | `cnb` |
+| `system/bpfprogs` | [system_bpfprogs](https://github.com/PocoF3Releases/system_bpfprogs) | `cnb` |
 | `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) | `cnb` |
 | `hardware/qcom-caf/sm8250/audio` | [hardware_qcom-caf_sm8250_audio](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio) | `cnb` |
 | `hardware/qcom-caf/sm8250/display` | [hardware_qcom-caf_sm8250_display](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display) | `cnb` |
 | `hardware/qcom-caf/sm8250/media` | [hardware_qcom-caf_sm8250_media](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media) | `cnb` |
 | `external/tinycompress` | [external_tinycompress](https://github.com/PocoF3Releases/external_tinycompress) | `lineage-24.0` |
 | `vendor/qcom/opensource/usb` | [vendor_qcom_opensource_usb](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb) | `aosp-17` |
+
+Select `frameworks/native` and `system/bpfprogs` together. With only one of them, battery usage has no CPU power.
 
 Keep `bootable/recovery` from [Evolution X](https://github.com/Evolution-X/bootable_recovery/tree/cnb) and `hardware/nxp/nfc` from [LineageOS](https://github.com/LineageOS/android_hardware_nxp_nfc/tree/lineage-24.0). Use a stock-recovery source tree when starting from an earlier enhanced-recovery checkout. The stock build uses the upstream manifest plus the manual source selections above.
 
