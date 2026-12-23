@@ -24,7 +24,6 @@ Sync the [Evolution X Android 17 manifest](https://github.com/Evolution-X/manife
 | `hardware/xiaomi` | [hardware_xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) | `cnb` |
 | `frameworks/base` | [frameworks_base](https://github.com/PocoF3Releases/frameworks_base) | `cnb` |
 | `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) | `cnb` |
-| `bionic` | [bionic](https://github.com/PocoF3Releases/bionic) | `cnb` |
 | `frameworks/native` | [frameworks_native](https://github.com/PocoF3Releases/frameworks_native) | `cnb` |
 | `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) | `cnb` |
 | `system/bpfprogs` | [system_bpfprogs](https://github.com/PocoF3Releases/system_bpfprogs) | `cnb` |
