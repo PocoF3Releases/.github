@@ -1,19 +1,52 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PocoF3Releases/.github/main/profile/assets/pocof3releases-banner.webp" alt="PocoF3Releases — Android for alioth" width="100%" />
+  <img src="https://raw.githubusercontent.com/PocoF3Releases/.github/main/profile/assets/pocof3releases-banner.webp" alt="PocoF3Releases: Android for alioth" width="100%" />
 </p>
 
 # Android 17 for POCO F3
 
-**Evolution X** device sources for **POCO F3 / Mi 11X (alioth)**, Snapdragon 870.
+**Evolution X** for the **POCO F3 / Redmi K40 / Mi 11X (alioth)** with Snapdragon 870: the device sources, the kernel, the stock camera app and the fixes that this phone needs.
 
-[Telegram updates and support](https://t.me/PocoF3_Updates) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md)
+**Only want the ROM?** Releases, changelogs and support are in the **[Telegram channel](https://t.me/PocoF3_Updates)**. You do not need anything else from this page.
+
+**Want to build it?** Go to the [build guide](#build-it-yourself) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md)
 
 > [!WARNING]
 > The sources are now based on Android 17 QPR2 (Evolution X 12.6). This version has not been built or tested on a phone yet, and QPR1 can no longer be built from these branches.
 
-## Build with stock Evolution X recovery
+## What the F3 gets
 
-Sync the [Evolution X Android 17 QPR2 manifest](https://github.com/Evolution-X/manifest/tree/cnb-q2) (`cnb-q2`), then select the `aosp-17` branch of the sources below by hand. Clone into absent paths. For an existing Repo-managed path, fetch `aosp-17` into its existing checkout and select it after syncing. The normal branches include the maximum FPS and blur options for the screen recorder and the paired Qualcomm USB changes in the common device tree and USB HAL.
+| On the phone | Made in |
+| --- | --- |
+| **Xiaomi Camera**: the stock app, with the macro lens in Professional mode and 960 fps slow motion | [Camera](https://github.com/PocoF3Releases/device_xiaomi_camera) |
+| **Xiaomi Parts**: thermal profiles, refresh rate and touch controls per app, MiSound, anti-flicker and high brightness | [Common device tree](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common) |
+| **Steadier 120 Hz**: the screen keeps its rate between touches and at low brightness | [Device tree](https://github.com/PocoF3Releases/device_xiaomi_alioth) |
+| **Gaming profile** that uses full speed while the phone is cool | [Device tree](https://github.com/PocoF3Releases/device_xiaomi_alioth) · [Vendor files](https://github.com/PocoF3Releases/vendor_xiaomi_alioth) |
+| **Screen recording** at the refresh rate of the display, with a switch for blur | [frameworks/base](https://github.com/PocoF3Releases/frameworks_base) |
+| **Dolby, vibration, fingerprint and sensors** | [hardware/xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) |
+| **Battery usage** that includes CPU power on the 4.19 kernel | [frameworks/native](https://github.com/PocoF3Releases/frameworks_native) · [BPF programs](https://github.com/PocoF3Releases/system_bpfprogs) |
+| **Redline kernel**, with fixes for touch, display and USB | [Kernel](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) |
+
+## Build it yourself
+
+This builds the ROM with the stock Evolution X recovery.
+
+### 1. Sync Evolution X
+
+Sync the [Evolution X Android 17 QPR2 manifest](https://github.com/Evolution-X/manifest/tree/cnb-q2) (`cnb-q2`).
+
+### 2. Select our sources
+
+Select the `aosp-17` branch of every source below by hand:
+
+- **The path does not exist yet:** clone into it.
+- **Repo already manages the path:** after syncing, fetch `aosp-17` into the existing checkout and select it.
+
+```sh
+# Example for a path that does not exist yet, from the top of the Android checkout
+git clone -b aosp-17 https://github.com/PocoF3Releases/device_xiaomi_alioth device/xiaomi/alioth
+```
+
+**Device, vendor files and kernel**
 
 | Checkout path | Source |
 | --- | --- |
@@ -22,26 +55,46 @@ Sync the [Evolution X Android 17 QPR2 manifest](https://github.com/Evolution-X/m
 | `vendor/xiaomi/alioth` | [vendor_xiaomi_alioth](https://github.com/PocoF3Releases/vendor_xiaomi_alioth) |
 | `vendor/xiaomi/sm8250-common` | [vendor_xiaomi_sm8250-common](https://github.com/PocoF3Releases/vendor_xiaomi_sm8250-common) |
 | `kernel/xiaomi/sm8250` | [kernel_xiaomi_sm8250](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) |
-| `device/xiaomi/camera` | [device_xiaomi_camera](https://github.com/PocoF3Releases/device_xiaomi_camera) |
-| `vendor/xiaomi/camera` | [vendor_xiaomi_camera](https://gitlab.com/johnmart19/vendor_xiaomi_camera) |
 | `hardware/xiaomi` | [hardware_xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) |
-| `frameworks/base` | [frameworks_base](https://github.com/PocoF3Releases/frameworks_base) |
-| `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) |
-| `frameworks/native` | [frameworks_native](https://github.com/PocoF3Releases/frameworks_native) |
-| `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) |
-| `system/bpfprogs` | [system_bpfprogs](https://github.com/PocoF3Releases/system_bpfprogs) |
-| `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) |
+
+**Camera** (both are needed)
+
+| Checkout path | Source |
+| --- | --- |
+| `device/xiaomi/camera` | [device_xiaomi_camera](https://github.com/PocoF3Releases/device_xiaomi_camera) |
+| `vendor/xiaomi/camera` | [vendor_xiaomi_camera](https://gitlab.com/johnmart19/vendor_xiaomi_camera) on GitLab |
+
+**Qualcomm audio, display, media and USB**
+
+| Checkout path | Source |
+| --- | --- |
 | `hardware/qcom-caf/sm8250/audio` | [hardware_qcom-caf_sm8250_audio](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_audio) |
 | `hardware/qcom-caf/sm8250/display` | [hardware_qcom-caf_sm8250_display](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_display) |
 | `hardware/qcom-caf/sm8250/media` | [hardware_qcom-caf_sm8250_media](https://github.com/PocoF3Releases/hardware_qcom-caf_sm8250_media) |
-| `external/tinycompress` | [external_tinycompress](https://github.com/PocoF3Releases/external_tinycompress) |
 | `vendor/qcom/opensource/usb` | [vendor_qcom_opensource_usb](https://github.com/PocoF3Releases/vendor_qcom_opensource_usb) |
 
-Select `frameworks/native` and `system/bpfprogs` together. With only one of them, battery usage has no CPU power.
+The USB HAL and the common device tree contain paired changes, so select both.
 
-Keep `bootable/recovery` and everything else from the manifest. Use a stock-recovery source tree when starting from an earlier enhanced-recovery checkout. The stock build uses the upstream manifest plus the manual source selections above.
+**Android framework**
 
-For release signing, select the private `aosp-17` signing repository at `vendor/evolution-priv/keys` using your authorized access.
+| Checkout path | Source |
+| --- | --- |
+| `frameworks/base` | [frameworks_base](https://github.com/PocoF3Releases/frameworks_base) |
+| `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) |
+| `frameworks/native` | [frameworks_native](https://github.com/PocoF3Releases/frameworks_native) |
+| `system/bpfprogs` | [system_bpfprogs](https://github.com/PocoF3Releases/system_bpfprogs) |
+| `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) |
+| `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) |
+| `external/tinycompress` | [external_tinycompress](https://github.com/PocoF3Releases/external_tinycompress) |
+
+> [!IMPORTANT]
+> Select `frameworks/native` and `system/bpfprogs` together. With only one of them, battery usage has no CPU power.
+
+Keep `bootable/recovery` and everything else from the manifest. If your checkout had the enhanced recovery before, go back to a source tree for the stock recovery first.
+
+### 3. Build
+
+Preparing the build used about 72 GB of memory. With 64 GB of RAM, add at least 16 GB of swap.
 
 ```sh
 source build/envsetup.sh
@@ -49,10 +102,13 @@ lunch lineage_alioth-cp4a-user
 m evolution
 ```
 
-Preparing the build used about 72 GB of memory. With 64 GB of RAM, add at least 16 GB of swap.
+For release signing, select the private `aosp-17` signing repository at `vendor/evolution-priv/keys` using your authorized access.
 
-[Project notes and validation](https://github.com/PocoF3Releases/Agents.md) · [Stock Xiaomi research references](https://github.com/PocoF3Releases/references_code)
+## Optional: enhanced recovery
 
-## Optional enhanced recovery
+A recovery with touch menus that can unlock the internal storage, install from it, and install the bundled Magisk or APatch. It uses the sources above plus its own patches. [What it does](https://github.com/PocoF3Releases/android_bootable_recovery) · [Integration steps](https://github.com/PocoF3Releases/android_bootable_recovery/tree/aosp-17/integration)
 
-The optional Alioth recovery adds touch navigation, decrypted internal-storage installation, and bundled Magisk and APatch installers. It uses the manual source selection above plus its own recovery patches. [Repository and integration steps](https://github.com/PocoF3Releases/android_bootable_recovery/tree/aosp-17/integration)
+## More
+
+- [Project notes and validation](https://github.com/PocoF3Releases/Agents.md): what we learned about the phone, and what was checked.
+- [Stock Xiaomi research references](https://github.com/PocoF3Releases/references_code): Xiaomi and Qualcomm code for comparison, with a search tool.
