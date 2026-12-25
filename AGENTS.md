@@ -5,7 +5,7 @@ Scope: this repository contains the public organization profile and shared asset
 - `profile/README.md` owns the active Android 17 repository inventory. GitHub renders it on the organization page; do not create a competing root README inventory.
 - Keep the profile scoped to current Android 17 sources.
 - Verify repository URLs and branch existence before editing tables. Keep required GitLab camera prebuilts alongside the camera source integration.
-- Use `aosp-17` for the primary kernel; `aosp-17-old_base` is historical. Preserve each repository's actual branch name (`cnb`, `aosp-17`, or `lineage-24.0`).
+- Every source fork has one branch, `aosp-17`. Only the upstreams use other names, such as `cnb-q2`.
 - Distinguish NXP HAL teardown from framework NFC shell compatibility. Neither patch replaces the other; remove custom patches only after checking upstream equivalence.
 - Source availability, successful compilation, device tests and user confirmation are different evidence. Do not describe an inventory as a validated release manifest.
 - Keep the profile concise, with relative links to local Markdown files. Do not add update dates, daily status logs, private workstation paths, credentials or personal details. Public proprietary-repository references are allowed.
