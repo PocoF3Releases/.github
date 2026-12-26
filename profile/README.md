@@ -10,21 +10,25 @@
 
 **Want to build it?** Go to the [build guide](#build-it-yourself) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md)
 
-> [!WARNING]
-> The sources are now based on Android 17 QPR2 (Evolution X 12.6). This version has not been built or tested on a phone yet, and QPR1 can no longer be built from these branches.
+> [!NOTE]
+> The sources are based on Android 17 QPR2 (Evolution X 12.6). They build, and the result was tested on a POCO F3. QPR1 can no longer be built from these branches.
+
+> [!IMPORTANT]
+> A custom kernel needs the BPF changes of [our kernel](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) to start this version: [67fe5f59](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/67fe5f59de60) and [a69cb0ca](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250/commit/a69cb0ca6312). With an older kernel the phone restarts again and again.
 
 ## What the F3 gets
 
 | On the phone | Made in |
 | --- | --- |
 | **Xiaomi Camera**: the stock app, with the macro lens in Professional mode and 960 fps slow motion | [Camera](https://github.com/PocoF3Releases/device_xiaomi_camera) |
-| **Xiaomi Parts**: thermal profiles, refresh rate and touch controls per app, MiSound, anti-flicker and high brightness | [Common device tree](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common) |
-| **Steadier 120 Hz**: the screen keeps its rate between touches and at low brightness | [Device tree](https://github.com/PocoF3Releases/device_xiaomi_alioth) |
+| **Xiaomi Parts**: thermal profiles that follow what you do, refresh rate and touch controls per app, MiSound, anti-flicker and high brightness, and turning on for alarms | [Common device tree](https://github.com/PocoF3Releases/device_xiaomi_sm8250-common) |
+| **Steadier 120 Hz and the full stock brightness range**: the screen keeps its rate between touches and at low brightness, and gets brighter in sunlight | [Device tree](https://github.com/PocoF3Releases/device_xiaomi_alioth) |
 | **Gaming profile** that uses full speed while the phone is cool | [Device tree](https://github.com/PocoF3Releases/device_xiaomi_alioth) · [Vendor files](https://github.com/PocoF3Releases/vendor_xiaomi_alioth) |
 | **Screen recording** at the refresh rate of the display, with a switch for blur | [frameworks/base](https://github.com/PocoF3Releases/frameworks_base) |
 | **Dolby, vibration, fingerprint and sensors** | [hardware/xiaomi](https://github.com/PocoF3Releases/hardware_xiaomi) |
+| **Updater** that installs a downloaded ROM file reliably | [Updater](https://github.com/PocoF3Releases/packages_apps_Updater) |
 | **Battery usage** that includes CPU power on the 4.19 kernel | [frameworks/native](https://github.com/PocoF3Releases/frameworks_native) · [BPF programs](https://github.com/PocoF3Releases/system_bpfprogs) |
-| **Redline kernel**, with fixes for touch, display and USB | [Kernel](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) |
+| **Redline kernel**, with the BPF support of Android 17 QPR2, faster Wi-Fi downloads, safer charging of replacement batteries, and fixes for touch, display and USB | [Kernel](https://github.com/PocoF3Releases/kernel_xiaomi_sm8250) |
 
 ## Build it yourself
 
@@ -75,7 +79,7 @@ git clone -b aosp-17 https://github.com/PocoF3Releases/device_xiaomi_alioth devi
 
 The USB HAL and the common device tree contain paired changes, so select both.
 
-**Android framework**
+**Android framework and apps**
 
 | Checkout path | Source |
 | --- | --- |
@@ -86,6 +90,7 @@ The USB HAL and the common device tree contain paired changes, so select both.
 | `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) |
 | `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) |
 | `external/tinycompress` | [external_tinycompress](https://github.com/PocoF3Releases/external_tinycompress) |
+| `packages/apps/Updater` | [packages_apps_Updater](https://github.com/PocoF3Releases/packages_apps_Updater) |
 
 > [!IMPORTANT]
 > Select `frameworks/native` and `system/bpfprogs` together. With only one of them, battery usage has no CPU power.
