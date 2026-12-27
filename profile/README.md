@@ -2,13 +2,15 @@
   <img src="https://raw.githubusercontent.com/PocoF3Releases/.github/main/profile/assets/pocof3releases-banner.webp" alt="PocoF3Releases: Android for alioth" width="100%" />
 </p>
 
-# Android 17 for POCO F3
+# Android 17 for the POCO F3, Redmi K40 and Mi 11X (alioth)
 
-**Evolution X** for the **POCO F3 / Redmi K40 / Mi 11X (alioth)** with Snapdragon 870: the device sources, the kernel, the stock camera app and the fixes that this phone needs.
+The **Evolution X** custom ROM for the **POCO F3 / Redmi K40 / Mi 11X** (code name `alioth`, Snapdragon 870): the device sources, the kernel, the stock camera app and the fixes that this phone needs.
 
-**Only want the ROM?** Releases, changelogs and support are in the **[Telegram channel](https://t.me/PocoF3_Updates)**. You do not need anything else from this page.
+**Newest release:** Evolution X 12.6, Android 17 QPR2, December 26, 2026, unofficial, with the December 5, 2026 security patch.
 
-**Want to build it?** Go to the [build guide](#build-it-yourself) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md)
+**Only want the ROM?** Releases, changelogs and support are in the **[Telegram group](https://t.me/PocoF3_Updates)**. You do not need anything else from this page.
+
+**Want to build it?** Go to the [build guide](#build-it-yourself) · [All repositories](https://github.com/orgs/PocoF3Releases/repositories) · [Project knowledge](https://github.com/PocoF3Releases/Agents.md) · [Website with the phone in 3D](https://johnmart19.github.io/)
 
 > [!NOTE]
 > The sources are based on Android 17 QPR2 (Evolution X 12.6). They build, and the result was tested on a POCO F3. QPR1 can no longer be built from these branches.
