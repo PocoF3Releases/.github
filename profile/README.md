@@ -6,7 +6,7 @@
 
 The **Synkaeon** custom ROM for the **POCO F3 / Redmi K40 / Mi 11X** (code name `alioth`, Snapdragon 870): the device sources, the kernel, the stock camera app and the fixes that this phone needs.
 
-**Newest release:** December 26, 2026: Android 17 QPR2 with the December 5, 2026 security patch, unofficial. It was still called Evolution X 12.6. The next one is Synkaeon.
+**Newest release:** Synkaeon 1.0 from December 30, 2026, official: Android 17 QPR2 with the December 5, 2026 security patch. [Download](https://synkaeon.github.io/downloads/#alioth)
 
 **Only want the ROM?** Releases, changelogs and support are in the **[Telegram group](https://t.me/PocoF3_Updates)**. You do not need anything else from this page.
 
