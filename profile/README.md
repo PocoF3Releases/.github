@@ -82,7 +82,6 @@ These forks replace repositories of the ROM. They are temporary: what helps othe
 | `frameworks/av` | [frameworks_av](https://github.com/PocoF3Releases/frameworks_av) | Dolby and MiSound do not follow the sound output reliably |
 | `frameworks/native` and `system/bpfprogs` | [frameworks_native](https://github.com/PocoF3Releases/frameworks_native) and [system_bpfprogs](https://github.com/PocoF3Releases/system_bpfprogs), always both | Battery usage has no CPU power |
 | `frameworks/opt/telephony` | [frameworks_opt_telephony](https://github.com/PocoF3Releases/frameworks_opt_telephony) | No switch to turn 2G off |
-| `hardware/interfaces` | [android_hardware_interfaces](https://github.com/PocoF3Releases/android_hardware_interfaces) | The audio service can crash with Xiaomi's audio driver |
 
 To use them, save this as `.repo/local_manifests/alioth-forks.xml` and sync again:
 
@@ -95,14 +94,12 @@ To use them, save this as `.repo/local_manifests/alioth-forks.xml` and sync agai
   <remove-project name="frameworks_base" path="frameworks/base" />
   <remove-project name="frameworks_native" path="frameworks/native" />
   <remove-project name="frameworks_opt_telephony" path="frameworks/opt/telephony" />
-  <remove-project name="hardware_interfaces" path="hardware/interfaces" />
   <remove-project name="platform/system/bpfprogs" path="system/bpfprogs" />
 
   <project path="frameworks/av" name="frameworks_av" remote="poco" />
   <project path="frameworks/base" name="frameworks_base" remote="poco" />
   <project path="frameworks/native" name="frameworks_native" remote="poco" />
   <project path="frameworks/opt/telephony" name="frameworks_opt_telephony" remote="poco" />
-  <project path="hardware/interfaces" name="android_hardware_interfaces" remote="poco" />
   <project path="system/bpfprogs" name="system_bpfprogs" remote="poco" />
 </manifest>
 ```
